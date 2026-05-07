@@ -1,0 +1,28 @@
+{
+  "name": "pki-typescript-playground",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "example:ca": "bun run examples/01-create-root-ca.ts",
+    "example:server-cert": "bun run examples/02-issue-server-cert.ts",
+    "example:verify": "bun run examples/03-verify-chain-and-hostname.ts",
+    "example:csr": "bun run examples/04-csr-workflow.ts",
+    "example:sign": "bun run examples/05-sign-and-verify-message.ts",
+    "example:crl": "bun run examples/06-revoke-with-crl.ts",
+    "example:claim": "bun run examples/07-verifiable-claim.ts",
+    "example:passkey": "bun run examples/08-passkey-login.ts",
+    "example:vc": "bun run examples/09-w3c-verifiable-credential.ts",
+    "example:all": "bun run example:ca && bun run example:server-cert && bun run example:verify && bun run example:csr && bun run example:sign && bun run example:crl && bun run example:claim && bun run example:passkey && bun run example:vc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@peculiar/webcrypto": "^1.7.1",
+    "@peculiar/x509": "^2.0.0",
+    "cbor-x": "^1.6.4",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.13",
+    "typescript": "^6.0.3"
+  }
+}
